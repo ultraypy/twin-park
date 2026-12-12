@@ -1,0 +1,203 @@
+.api-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #172435;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.api-form .api-row,
+.api-form .api-detach,
+.api-form .api-success,
+.api-form .api-error {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.api-form .api-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.api-form p {
+  margin: 5px 0 0;
+  color: #66758b;
+  font-size: 12px;
+}
+.api-form label {
+  display: block;
+  font-size: 12px;
+  font-weight: 550;
+}
+.api-form input {
+  display: block;
+  width: 100%;
+  height: 34px;
+  min-width: 0;
+  margin: 5px 0 0;
+  padding: 0 9px;
+  background: #fff;
+  color: #172435;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  border: 1px solid #dce3ee;
+  border-radius: 8px;
+  transition:
+    box-shadow 150ms,
+    border-color 150ms;
+}
+.api-form input::placeholder {
+  color: #8693a5;
+}
+.api-form input:focus::placeholder {
+  color: transparent;
+}
+.api-form input:hover {
+  border-color: #aebdd0;
+}
+.api-form input:focus {
+  border-color: #2165f5;
+  outline: none;
+  box-shadow: 0 0 0 3px #2165f51a;
+}
+.api-form .api-url {
+  position: relative;
+}
+.api-form .api-url input {
+  padding-left: 52px;
+}
+.api-form .api-url span {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #2165f5;
+  padding-right: 8px;
+  border-right: 1px solid #e2e8f0;
+  pointer-events: none;
+}
+.api-form button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 26px;
+  padding: 0 4px;
+  border-radius: 7px;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.api-form button:hover:not(:disabled) {
+  color: #2165f5;
+  background: #edf4ff;
+}
+.api-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.api-form .api-example {
+  color: #2165f5;
+  margin-left: auto;
+}
+.api-form .api-actions button {
+  height: 36px;
+  font-size: 13px;
+  font-weight: 550;
+  border: 1px solid #dce3ee;
+  border-radius: 8px;
+}
+.api-form .api-actions .api-primary {
+  background: #2165f5;
+  border-color: #2165f5;
+  color: white;
+}
+.api-form .api-primary:hover:not(:disabled) {
+  background: #1656d8;
+  border-color: #1656d8;
+  color: white;
+}
+.api-form .api-detach {
+  justify-content: center;
+  color: #66758b;
+  margin-top: -5px;
+}
+.api-form .api-detach button:hover,
+.api-form .api-detach .api-danger {
+  color: #c23639;
+  background: #fff1f0;
+}
+.api-form .api-error {
+  color: #bc3236;
+}
+.api-form .api-success {
+  color: #087c57;
+}
+.api-form svg {
+  flex-shrink: 0;
+}
+.api-form .api-meter {
+  background: #f6f9fe;
+  border: 1px solid #e2eaf7;
+  border-radius: 10px;
+  padding: 6px 11px 9px;
+  font-variant-numeric: tabular-nums;
+  color: #66758b;
+}
+.api-form .api-meter strong {
+  font-size: 23px;
+  line-height: 1.35;
+  color: #172435;
+}
+.api-form .api-meter .api-long {
+  font-size: 14px;
+}
+.api-form .api-meter .api-state {
+  color: #087c57;
+  font-weight: 550;
+}
+.api-form .api-state::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  margin: 0 5px 2px 0;
+}
+.api-form .api-meter[data-state='pending'] .api-state {
+  color: #66758b;
+}
+.api-form .api-meter[data-state='alarm'] :is(.api-state, strong, .api-trend),
+.api-form .api-meter[data-state='error'] .api-state {
+  color: #bc3236;
+}
+.api-form .api-meter .api-time {
+  margin-left: auto;
+  font-size: 11px;
+}
+.api-form .api-meter button {
+  width: 26px;
+  margin-right: -5px;
+}
+.api-form .api-meter .api-trend {
+  color: #2165f5;
+  width: 34%;
+  margin-left: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .api-form .api-spin {
+    animation: api-spin 0.9s linear infinite;
+  }
+}
+@keyframes api-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
